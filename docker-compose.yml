@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    container_name: winter_app
+    ports:
+      - "8000:80"
+    volumes:
+      - ./winter:/var/www/html
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_DATABASE=winter
+      - DB_USERNAME=winter
+      - DB_PASSWORD=winter
+
+  db:
+    image: postgres:15
+    container_name: winter_db
+    environment:
+      POSTGRES_DB: winter
+      POSTGRES_USER: winter
+      POSTGRES_PASSWORD: winter
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
