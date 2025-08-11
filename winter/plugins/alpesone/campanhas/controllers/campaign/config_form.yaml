@@ -1,80 +1,131 @@
 # plugins/alpesone/campanhas/controllers/campaign/config_form.yaml
-name: Campanha
+
+name: Campaign
+form: $/alpesone/campanhas/models/campaign/fields.yaml
 modelClass: AlpesOne\Campanhas\Models\Campaign
 defaultRedirect: alpesone/campanhas/campaign
+create:
+    redirect: alpesone/campanhas/campaign/update/:id
+    redirectClose: alpesone/campanhas/campaign
+update:
+    redirect: alpesone/campanhas/campaign
+    redirectClose: alpesone/campanhas/campaign
 
-form:
-  fields:
-    name:
-      label: Nome
-      span: left
-    slug:
-      label: Slug
-      span: right
-    title:
-      label: Título
-    meta_description:
-      label: Meta Description
-    is_active:
-      label: Ativa?
-      type: switch
-
-    section_1:
-      label: Seção 1 (Banner)
-      type: repeater
-      form:
-        fields:
-          title:
+tabs:
+    fields:
+        name:
+            tab: Informações Básicas
+            label: Nome
+            type: text
+            span: left
+            required: true
+        slug:
+            tab: Informações Básicas
+            label: Slug
+            type: text
+            span: right
+            preset:
+                field: name
+                type: slug
+            required: true
+        title:
+            tab: Informações Básicas
             label: Título
-          subtitle:
-            label: Subtítulo
-          banner_desktop:
-            label: Banner Desktop
-            type: fileupload
-            mode: image
-          banner_mobile:
-            label: Banner Mobile
-            type: fileupload
-            mode: image
-
-    section_2:
-      label: Seção 2 (Galeria)
-      type: repeater
-      form:
-        fields:
-          title:
-            label: Título
-          subtitle:
-            label: Subtítulo
-          section_2_gallery:
-            label: Imagens
-            type: fileupload
-            mode: image
-
-    section_3:
-      label: Seção 3 (Destaques)
-      type: repeater
-      form:
-        fields:
-          title:
-            label: Título
-          description:
-            label: Descrição
+            type: text
+            span: left
+        meta_description:
+            tab: Informações Básicas
+            label: Meta Descrição
             type: textarea
-          section_3_images:
-            label: Imagem
-            type: fileupload
-            mode: image
+            size: small
+            span: right
+        is_active:
+            tab: Informações Básicas
+            label: Ativa
+            type: switch
+            span: full
+            default: true
 
-    footer:
-      label: Rodapé
-      type: repeater
-      form:
-        fields:
-          title:
-            label: Título
-          footer_image:
-            label: Imagem
-            type: fileupload
-            mode: image
+        section_1:
+            tab: Seção 1
+            label: Banner (Desktop e Mobile)
+            type: repeater
+            form:
+                fields:
+                    title:
+                        label: Título
+                        type: text
+                        span: left
+                    subtitle:
+                        label: Subtítulo
+                        type: text
+                        span: right
+                    banner_desktop:
+                        label: Banner Desktop
+                        type: fileupload
+                        mode: image
+                        span: left
+                    banner_mobile:
+                        label: Banner Mobile
+                        type: fileupload
+                        mode: image
+                        span: right
 
+        section_2:
+            tab: Seção 2
+            label: Galeria de Imagens
+            type: repeater
+            form:
+                fields:
+                    title:
+                        label: Título
+                        type: text
+                        span: left
+                    subtitle:
+                        label: Subtítulo
+                        type: text
+                        span: right
+                    section_2_gallery:
+                        label: Galeria
+                        type: fileupload
+                        mode: image
+                        multiple: true
+                        span: full
+
+        section_3:
+            tab: Seção 3
+            label: Destaques
+            type: repeater
+            form:
+                fields:
+                    title:
+                        label: Título do Destaque
+                        type: text
+                        span: left
+                    description:
+                        label: Descrição
+                        type: textarea
+                        size: small
+                        span: right
+                    section_3_images:
+                        label: Imagem
+                        type: fileupload
+                        mode: image
+                        span: full
+            maxItems: 3
+
+        footer:
+            tab: Footer
+            label: Rodapé
+            type: repeater
+            form:
+                fields:
+                    title:
+                        label: Título
+                        type: text
+                        span: left
+                    footer_image:
+                        label: Imagem
+                        type: fileupload
+                        mode: image
+                        span: right
