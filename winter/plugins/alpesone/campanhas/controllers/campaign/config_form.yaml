@@ -77,4 +77,4 @@ form:
             label: Imagem
             type: fileupload
             mode: image
-''
+
