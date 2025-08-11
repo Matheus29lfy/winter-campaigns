@@ -1,8 +1,105 @@
-# ===================================
-#  Form Field Definitions
-# ===================================
-
+# plugins/alpesone/campanhas/models/campaign/fields.yaml
 fields:
-    id:
-        label: 'alpesone.campanhas::lang.models.general.id'
-        disabled: true
+    name:
+        label: Nome
+        type: text
+        span: left
+        required: true
+    slug:
+        label: Slug
+        type: text
+        span: right
+        preset:
+            field: name
+            type: slug
+        required: true
+    title:
+        label: Título
+        type: text
+        span: left
+    meta_description:
+        label: Meta Descrição
+        type: textarea
+        size: small
+        span: right
+    is_active:
+        label: Ativa
+        type: switch
+        span: full
+        default: true
+    section_1:
+        label: Seção 1
+        type: repeater
+        form:
+            fields:
+                title:
+                    label: Título
+                    type: text
+                    span: left
+                subtitle:
+                    label: Subtítulo
+                    type: text
+                    span: right
+                banner_desktop:
+                    label: Banner Desktop
+                    type: fileupload
+                    mode: image
+                    span: left
+                banner_mobile:
+                    label: Banner Mobile
+                    type: fileupload
+                    mode: image
+                    span: right
+    section_2:
+        label: Seção 2
+        type: repeater
+        form:
+            fields:
+                title:
+                    label: Título
+                    type: text
+                    span: left
+                subtitle:
+                    label: Subtítulo
+                    type: text
+                    span: right
+                section_2_gallery:
+                    label: Galeria
+                    type: fileupload
+                    mode: image
+                    multiple: true
+                    span: full
+    section_3:
+        label: Seção 3
+        type: repeater
+        form:
+            fields:
+                title:
+                    label: Título do Destaque
+                    type: text
+                    span: left
+                description:
+                    label: Descrição
+                    type: textarea
+                    size: small
+                    span: right
+                section_3_images:
+                    label: Imagem
+                    type: fileupload
+                    mode: image
+                    span: full
+        maxItems: 3
+    footer:
+        label: Rodapé
+        type: repeater
+        form:
+            fields:
+                title:
+                    label: Título
+                    type: text
+                    span: left
+                footer_image:
+                    label: Imagem
+                    type: fileupload
+                    mode: image
+                    span: right
