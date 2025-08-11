@@ -1,0 +1,25 @@
+# Ignorar tudo por padrão dentro de winter
+/winter/*
+/winter/plugins/winter/
+
+# Manter apenas seu plugin
+!/winter/plugins/
+!/winter/plugins/alpesone/
+!/winter/plugins/alpesone/campanhas/**
+
+# Manter apenas arquivos principais necessários para rodar
+!/winter/artisan
+!/winter/composer.json
+!/winter/index.php
+!/winter/.htaccess
+
+# Ignorar cache e storage
+/winter/storage/
+/winter/bootstrap/cache/
+
+# Logs
+*.log
+
+# Sistema
+.DS_Store
+.env

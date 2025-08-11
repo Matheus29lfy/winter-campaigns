@@ -1,0 +1,22 @@
+# plugins/alpesone/campanhas/controllers/campaign/config_list.yaml
+list:
+  columns:
+    name:
+      label: Nome
+    slug:
+      label: Slug
+    is_active:
+      label: Ativa?
+      type: switch
+
+modelClass: AlpesOne\Campanhas\Models\Campaign
+title: Listar Campanhas
+recordUrl: alpesone/campanhas/campaign/update/:id
+noRecordsMessage: Nenhuma campanha encontrada
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+  buttons: list_toolbar
+  search:
+    prompt: Procurar campanha...

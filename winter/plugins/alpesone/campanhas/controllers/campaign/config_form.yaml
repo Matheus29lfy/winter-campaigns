@@ -1,0 +1,80 @@
+# plugins/alpesone/campanhas/controllers/campaign/config_form.yaml
+name: Campanha
+modelClass: AlpesOne\Campanhas\Models\Campaign
+defaultRedirect: alpesone/campanhas/campaign
+
+form:
+  fields:
+    name:
+      label: Nome
+      span: left
+    slug:
+      label: Slug
+      span: right
+    title:
+      label: Título
+    meta_description:
+      label: Meta Description
+    is_active:
+      label: Ativa?
+      type: switch
+
+    section_1:
+      label: Seção 1 (Banner)
+      type: repeater
+      form:
+        fields:
+          title:
+            label: Título
+          subtitle:
+            label: Subtítulo
+          banner_desktop:
+            label: Banner Desktop
+            type: fileupload
+            mode: image
+          banner_mobile:
+            label: Banner Mobile
+            type: fileupload
+            mode: image
+
+    section_2:
+      label: Seção 2 (Galeria)
+      type: repeater
+      form:
+        fields:
+          title:
+            label: Título
+          subtitle:
+            label: Subtítulo
+          section_2_gallery:
+            label: Imagens
+            type: fileupload
+            mode: image
+
+    section_3:
+      label: Seção 3 (Destaques)
+      type: repeater
+      form:
+        fields:
+          title:
+            label: Título
+          description:
+            label: Descrição
+            type: textarea
+          section_3_images:
+            label: Imagem
+            type: fileupload
+            mode: image
+
+    footer:
+      label: Rodapé
+      type: repeater
+      form:
+        fields:
+          title:
+            label: Título
+          footer_image:
+            label: Imagem
+            type: fileupload
+            mode: image
+''

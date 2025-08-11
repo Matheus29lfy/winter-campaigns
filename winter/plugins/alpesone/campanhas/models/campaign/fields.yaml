@@ -1,0 +1,8 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+    id:
+        label: 'alpesone.campanhas::lang.models.general.id'
+        disabled: true
