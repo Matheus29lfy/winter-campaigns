@@ -18,4 +18,23 @@ class Campaign extends Controller
         parent::__construct();
         BackendMenu::setContext('AlpesOne.Campanhas', 'campanhas', 'campaign');
     }
+
+    public function onEdit()
+    {
+        if (($id = post('id')) && ($record = Campaign::find($id))) {
+            return Backend::redirect("alpesone/campanhas/campaign/update/$id");
+        }
+    }
+
+    public function onDeleteSelected()
+    {
+        if (($checkedIds = post('checked')) && is_array($checkedIds) && count($checkedIds)) {
+            foreach ($checkedIds as $id) {
+                if ($record = Campaign::find($id)) {
+                    $record->delete();
+                }
+            }
+        }
+        return ['#list' => $this->listRefresh()];
+    }
 }
